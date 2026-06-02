@@ -32,10 +32,10 @@
 <script setup>
 import { globalState } from '@/utils/store.js';
 import { onMounted, nextTick } from "vue";
+import { typesetMath } from '@/utils/mathjax.js';
+
 function convert() {
-  MathJax.texReset();
-  MathJax.typesetClear();
-  MathJax.typesetPromise();
+  typesetMath();
 }
 
 function updateFormula() {

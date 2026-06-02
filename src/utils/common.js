@@ -65,7 +65,12 @@ export async function updataContent() {
             "qid": globalState.history[0].qid,
         }
     }).then(function (response) {
-        globalState.dialogueArray = response.data.data.wenxinChatHistory.map((item, index) => {
+        const history = response.data.data?.wenxinChatHistory;
+        if (!history) {
+            globalState.dialogueArray = [];
+            return;
+        }
+        globalState.dialogueArray = history.map((item, index) => {
             // 确定发言者是用户还是助手
             const speaker = index % 2 === 0 ? "user" : "assistant";
 

@@ -139,6 +139,7 @@ import EditableArea from '@/components/EditableArea.vue';
 import { sendDefault, sendGuide, sendMistake, sendFeynman, sendexplanation } from '@/utils/handleChatRequest.js';
 import { getCommunication, getFeiman, getIns, getPersonalCom, getWrong } from "../utils/handleChatRequest";
 import StepsCard from '@/components/ResultSecComponent/StepsCard.vue';
+import { typesetMath } from '@/utils/mathjax.js';
 
 const componentKey = ref(0);
 const textValue = ref('');
@@ -176,9 +177,7 @@ onMounted(() => {
 });
 
 function convert() {
-    MathJax.texReset();
-    MathJax.typesetClear();
-    MathJax.typesetPromise();
+    typesetMath();
 }
 
 function updateFormula() {

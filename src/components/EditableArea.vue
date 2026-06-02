@@ -16,6 +16,7 @@
 import E from "wangeditor";
 import { ref, onMounted, nextTick, defineProps, watchEffect } from "vue";
 import AlertMenu  from "@/utils/LatexTextRender/formula-menu-conf";
+import { typesetMath } from '@/utils/mathjax.js';
 
 // 定义props
 const props = defineProps({
@@ -33,9 +34,7 @@ const editor = ref(null);
 const renderedFormula = ref("");
 
 function convert() {
-  MathJax.texReset();
-  MathJax.typesetClear();
-  MathJax.typesetPromise();
+  typesetMath();
   localStorage.setItem("renderedFormula", renderedFormula.value);
 }
 

@@ -10,28 +10,32 @@
 
 <body>
   <div id="app"></div>
-  <script type="module" src="/src/main.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
   <script>
     window.MathJax = {
       tex: {
         inlineMath: [
           ['$', '$'],
           ['\\(', '\\)']
-        ], // ⾏内公式选择符
+        ],
         displayMath: [
           ['$$', '$$'],
           ['\\[', '\\]']
-        ] // 段内公式选择符
+        ]
       },
       options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code',
-          'a'], // 避开某些标签
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'a'],
         ignoreHtmlClass: 'tex2jax_ignore',
         processHtmlClass: 'tex2jax_process'
+      },
+      startup: {
+        ready() {
+          MathJax.startup.defaultReady();
+        }
       }
-    }
+    };
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

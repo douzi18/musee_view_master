@@ -125,6 +125,7 @@ import { sendDefault, sendGuide, sendMistake, sendFeynman, sendexplanation } fro
 import { globalState } from '@/utils/store.js';
 import { commonGlobalState } from '@/utils/commonStore.js';
 import { getCommunication, getFeiman, getIns, getPersonalCom, getWrong } from "../utils/handleChatRequest";
+import { typesetMath } from '@/utils/mathjax.js';
 
 const textValue = ref('');
 const ConversationShow = ref(false);
@@ -149,9 +150,7 @@ onMounted(() => {
 });
 
 function convert() {
-  MathJax.texReset();
-  MathJax.typesetClear();
-  MathJax.typesetPromise();
+  typesetMath();
 }
 
 function updateFormula() {
